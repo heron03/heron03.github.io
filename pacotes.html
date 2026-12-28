@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como montar um pacote | Craque Retro</title>
+<meta name="description" content="O formato do arquivo para importar clubes, jogadores, brasões, seleções e ligas no Craque Retro, com um modelo para baixar.">
+<style>
+  :root { color-scheme: light dark; --fundo: #f6f5ef; --texto: #20251f; --fraco: #586055; --linha: #d3d5c8; --verde: #1d6b34; --quadro: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --fundo: #141a15; --texto: #e9ece4; --fraco: #a9b2a5; --linha: #344036; --verde: #7fd196; --quadro: #1c241e; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 2.5rem; }
+  .jogo { margin: 0; font-weight: 700; color: var(--verde); }
+  nav a { display: inline-block; padding: .5rem 0; margin-right: 1.5rem; }
+  a { color: var(--verde); text-underline-offset: .15em; overflow-wrap: anywhere; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: .25rem 0 .5rem; text-wrap: balance; }
+  h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.25rem 0 .5rem; text-wrap: balance; }
+  p, ul { margin: .75rem 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  .data { color: var(--fraco); margin-top: 0; }
+  .resumo { background: var(--quadro); border: 1px solid var(--linha); border-radius: .5rem; padding: .5rem 1.25rem; margin: 1.5rem 0; }
+  article + article { border-top: 1px solid var(--linha); margin-top: 3.5rem; padding-top: 2.5rem; }
+  footer { padding-top: 1rem; padding-bottom: 3rem; color: var(--fraco); }
+  h3 { font-size: 1.0625rem; margin: 1.75rem 0 .25rem; }
+  code { font: .9em/1.5 ui-monospace, Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+  pre { background: var(--quadro); border: 1px solid var(--linha); border-radius: .5rem; padding: .75rem 1rem; overflow-x: auto; }
+  pre code { white-space: pre-wrap; }
+  ol { padding-left: 1.5rem; margin: .75rem 0; }
+  .baixar { display: inline-block; background: var(--verde); color: var(--fundo); font-weight: 700; text-decoration: none; padding: .75rem 1.25rem; border-radius: .5rem; }
+</style>
+</head>
+<body>
+<header>
+  <p class="jogo">Craque Retro</p>
+</header>
+<main>
+<h1>Como montar um pacote</h1>
+<p>Um pacote leva para o jogo os seus clubes, jogadores, brasões, seleções, ligas e copas. O jeito mais fácil é baixar o modelo, trocar os nomes e importar.</p>
+<p><a class="baixar" href="pacote-modelo.zip" download>Baixar o modelo (.zip)</a></p>
+<p>Todos os nomes do modelo são inventados. Importe do jeito que está, se quiser ver como funciona.</p>
+
+<h2>O que vai no arquivo</h2>
+<pre tabindex="0"><code>pacote.txt
+brasoes/time-da-vila.png
+selecoes/ZZZ.png</code></pre>
+<p>Os dados ficam no <code>pacote.txt</code>. O nome de cada imagem é o código do clube ou a sigla da seleção.</p>
+<p>Se não for usar imagens, basta o <code>pacote.txt</code>, sem o .zip.</p>
+<ul>
+<li>Imagens em PNG ou JPG, de até 2048 x 2048 pontos e 8 MB cada.</li>
+<li>O .zip pode ter até 64 MB, e o <code>pacote.txt</code>, até 5 MB. Salve o texto em UTF-8.</li>
+</ul>
+
+<h2>Como importar</h2>
+<ol>
+<li>Passe o arquivo para o celular, sem descompactar.</li>
+<li>No jogo, abra Opções e toque em “Importar pacotes”. Essa opção faz parte do Premium.</li>
+<li>Toque em “Abrir arquivo” e escolha o pacote. O jogo mostra o que encontrou e avisa as linhas com erro.</li>
+<li>Toque em “Instalar”.</li>
+</ol>
+<p>Nomes, cores, brasões, ídolos, títulos e técnicos mudam na hora, até numa carreira já começada. Jogadores, clubes novos, forças e ligas só valem para carreiras novas.</p>
+
+<h2>Regras do pacote.txt</h2>
+<ul>
+<li>Cada parte começa com o nome dela entre colchetes, como <code>[clubes]</code>.</li>
+<li>Cada linha é um item, com os campos separados por <code>|</code>, sempre na mesma ordem.</li>
+<li>Campo vazio não muda nada. Você pode mandar só as partes que quiser.</li>
+<li>Linha que começa com <code>#</code> é ignorada.</li>
+<li>Linha com erro é pulada, e o resto entra.</li>
+</ul>
+
+<h2>Onde achar o código de cada clube</h2>
+<p>No jogo, em “Importar pacotes”, toque em “Salvar o mundo do jogo”. O arquivo traz todos os clubes, seleções e ligas com os códigos, já neste formato.</p>
+
+<h2>As partes do pacote</h2>
+<h3>Dados do pacote</h3>
+<pre tabindex="0"><code>[pacote]
+nome do pacote|<wbr>autor|<wbr>versão</code></pre>
+<p>Exemplo: <code>Pacote modelo|Seu nome|1</code></p>
+
+<h3>Clubes</h3>
+<pre tabindex="0"><code>[clubes]
+código|<wbr>nome|<wbr>sigla|<wbr>cores|<wbr>país|<wbr>divisão|<wbr>estado|<wbr>cidade|<wbr>força|<wbr>torcida|<wbr>influência|<wbr>capacidade em mil|<wbr>código do rival</code></pre>
+<ul><li>O código de um clube que já existe muda aquele clube. Um código novo cria um clube.</li><li>O código usa só letras minúsculas sem acento, números e traço.</li><li>Clube novo precisa de nome, cores, país e divisão. No Brasil, também do estado.</li><li>Divisão 0 deixa o clube fora das divisões. Sigla: até 4 letras. Força: de 20 a 95. Torcida e influência: de 1 a 5. Capacidade: de 1 a 150.</li></ul>
+<p>Exemplo: <code>time-da-vila|Time da Vila|TDV|AYA|BRA|0|SP|Vila Modelo|45|2|2|8|</code></p>
+
+<h3>Jogadores</h3>
+<pre tabindex="0"><code>[jogadores CÓDIGO-DO-CLUBE]
+nome|<wbr>posição|<wbr>nível|<wbr>idade|<wbr>número|<wbr>país|<wbr>rosto</code></pre>
+<ul><li>Só o nome é obrigatório, com até 24 letras. Até 40 jogadores por clube.</li><li>Posições: <code>GOL</code>, <code>ZAG</code>, <code>LAT</code>, <code>VOL</code>, <code>MEI</code> e <code>ATA</code>. Nível: até 95. Idade: de 16 a 42.</li><li>Os jogadores do pacote entram no lugar da lista que o clube tinha em outro pacote.</li></ul>
+<p>Exemplo: <code>Zé da Bola|ATA|84|24|9|ZZZ|2130</code></p>
+
+<h3>Seleções e países</h3>
+<pre tabindex="0"><code>[selecoes]
+SIGLA|<wbr>nome|<wbr>adjetivo|<wbr>cores|<wbr>força|<wbr>continente|<wbr>língua dos nomes</code></pre>
+<ul><li>A sigla tem 3 letras. Força: de 30 a 95.</li><li>Continentes: <code>SUL</code>, <code>NCA</code> (América do Norte e Central), <code>EUR</code>, <code>AFR</code> e <code>ASI</code>.</li><li>Línguas: <code>pt</code>, <code>es</code>, <code>eu</code> (europeia), <code>af</code> (africana) e <code>as</code> (asiática).</li></ul>
+<p>Exemplo: <code>ZZZ|Terra Nova|terranovense|AYB|70|SUL|pt</code></p>
+
+<h3>Convocados</h3>
+<pre tabindex="0"><code>[convocados SIGLA]
+nome|<wbr>posição|<wbr>nível|<wbr>idade|<wbr>número|<wbr>código do clube|<wbr>rosto</code></pre>
+<p>Exemplo: <code>Zé da Bola|ATA|84|24|9|nova-aurora</code></p>
+
+<h3>Ligas</h3>
+<pre tabindex="0"><code>[ligas]
+país|<wbr>divisão|<wbr>nome|<wbr>turnos|<wbr>quantos caem|<wbr>quantos sobem|<wbr>classificados ao mata-mata|<wbr>vagas na copa continental</code></pre>
+<ul><li>No Brasil, só o nome da liga muda.</li><li>Turnos: de 1 a 4. Mata-mata: 0, 2, 4, 8 ou 16.</li></ul>
+<p>Exemplo: <code>ZZZ|1|Liga de Terra Nova|2|0|0|0|2</code></p>
+
+<h3>Quem joga em cada divisão</h3>
+<pre tabindex="0"><code>[divisao PAÍS NÚMERO]
+códigos dos clubes, separados por vírgula</code></pre>
+<ul><li>Fora do Brasil, cada divisão tem um número par de clubes, de 8 a 30. No Brasil são 20, 20, 24 e 96.</li></ul>
+<p>Exemplo: <code>[divisao ZZZ 1]</code> e, na linha de baixo, <code>nova-aurora,porto-claro,serra-azul</code> e os outros.</p>
+
+<h3>Copas</h3>
+<pre tabindex="0"><code>[copas]
+qual copa|<wbr>nome</code></pre>
+<ul><li>Qual copa: <code>nacional PAÍS</code>, <code>continental CONTINENTE</code>, <code>selecoes CONTINENTE</code>, <code>mundial</code>, <code>super-mundial</code> ou <code>nacoes</code>.</li></ul>
+<p>Exemplo: <code>nacional ZZZ|Taça de Terra Nova</code></p>
+
+<h3>Técnicos</h3>
+<pre tabindex="0"><code>[tecnicos]
+código do clube|<wbr>nome|<wbr>país|<wbr>formação|<wbr>estilo|<wbr>força</code></pre>
+<ul><li>Use <code>-</code> no lugar do clube para um técnico sem time.</li><li>Formações: <code>4-4-2</code>, <code>4-3-3</code>, <code>4-2-3-1</code>, <code>3-5-2</code> e <code>5-4-1</code>.</li><li>Estilos: <code>toque</code>, <code>pontas</code>, <code>contra-ataque</code>, <code>pressao</code> e <code>retranca</code>.</li></ul>
+<p>Exemplo: <code>nova-aurora|Professor Prancheta|ZZZ|4-3-3|pontas|78</code></p>
+
+<h3>Ídolos</h3>
+<pre tabindex="0"><code>[idolos CÓDIGO-DO-CLUBE]
+nome|<wbr>idolatria|<wbr>papel|<wbr>jogos|<wbr>gols|<wbr>rosto</code></pre>
+<ul><li>Idolatria: de 1 a 100. Papel: <code>J</code> jogador, <code>T</code> técnico, <code>JT</code> os dois, <code>P</code> presidente, <code>D</code> dirigente ou <code>F</code> fundador. Até 40 por clube.</li></ul>
+<p>Exemplo: <code>Velho Craque|100|J|600|320</code></p>
+
+<h3>Títulos</h3>
+<pre tabindex="0"><code>[titulos CÓDIGO-DO-CLUBE]
+competição|<wbr>tipo|<wbr>anos separados por vírgula</code></pre>
+<ul><li>Tipo: <code>M</code> mundial, <code>C</code> continental, <code>L</code> liga, <code>K</code> copa, <code>R</code> estadual ou regional, <code>A</code> acesso. Anos: de 1860 a 2026.</li></ul>
+<p>Exemplo: <code>Taça de Terra Nova|K|2001,2020</code></p>
+
+<h2>Cores</h2>
+<p>São até três letras: camisa, detalhe e calção. Um <code>*</code> no fim deixa a camisa listrada, como em <code>RPB*</code>.</p>
+<p><code>R</code> vermelho, <code>P</code> preto, <code>B</code> branco, <code>A</code> azul, <code>C</code> celeste, <code>V</code> verde, <code>Y</code> amarelo, <code>G</code> grená, <code>L</code> laranja, <code>X</code> roxo, <code>N</code> marinho, <code>M</code> marrom, <code>D</code> dourado, <code>Z</code> cinza.</p>
+
+<h2>Rosto (opcional)</h2>
+<p>É um código de 4 ou 5 sinais, como <code>3h60</code>, nesta ordem: pele (0 a 5, da mais clara à mais escura), cabelo (0 a 9 e depois a até z), cor do cabelo (0 a 9 e depois a até j), barba (0 a 7) e cor dos olhos (0 a 4). Sem ele, o jogo sorteia um rosto.</p>
+
+<h2>Brasão desenhado com letras</h2>
+<p>Em vez de imagem, dá para desenhar no próprio texto: até 32 x 32, uma letra de cor por quadradinho e ponto no vazio. Para seleção, use <code>[brasao sel-ZZZ]</code>.</p>
+<pre tabindex="0"><code>[brasao porto-claro]
+AAAAAAA
+ABBBBBA
+ABAAABA
+.ABBBA.
+..AAA..</code></pre>
+
+<h2>Antes de compartilhar</h2>
+<p>O jogo não fornece pacotes com marcas, escudos ou jogadores reais. Use só nomes e imagens que você tem o direito de usar.</p>
+
+<h2>Ajuda</h2>
+<p>Se algo não funcionar, veja a página de <a href="suporte.html">suporte</a>.</p>
+</main>
+</body>
+</html>
