@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Craque Retro: baixe grátis</title>
+<meta name="description" content="Jogo de carreira de futebol em pixel art: da peneira à seleção. Grátis no Google Play.">
+<meta name="theme-color" content="#12172a">
+<meta property="og:title" content="Craque Retro">
+<meta property="og:description" content="Da peneira à seleção, em pixel art. Grátis no Google Play.">
+<meta property="og:image" content="https://heron03.github.io/craque-retro/capa.png">
+<link rel="icon" href="icone.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#12172a;color:#fff;font:17px/1.4 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center}
+.capa{flex:1 1 0;min-height:240px;width:100%;max-width:560px;background:#f9b233 url(capa.png) center top/cover no-repeat;border-bottom:4px solid #ffc933;image-rendering:pixelated}
+main{width:100%;max-width:560px;padding:20px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}
+p{margin:0 0 14px}
+.baixar{display:block;padding:18px 12px;background:#ffc933;color:#12172a;font-size:21px;font-weight:800;text-decoration:none;border-bottom:6px solid #c87d12}
+.baixar:active{transform:translateY(3px);border-bottom-width:3px}
+.outros{margin:18px 0 0;font-size:15px;color:#c3cce4}
+.outros a,.outros button{display:inline-block;min-height:44px;padding:11px 8px;background:none;border:0;font:inherit;color:#9cc4ff;text-decoration:underline;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1 class="capa" role="img" aria-label="Craque Retro: da peneira à seleção" style="margin:0"></h1>
+<main>
+<p>Crie seu craque e jogue a carreira inteira.</p>
+<a class="baixar" id="baixar" href="https://play.google.com/store/apps/details?id=com.craqueretro.jogo">Baixar no Google Play</a>
+<p class="outros" id="iphone" hidden>Por enquanto, o jogo é só para Android.</p>
+<div class="outros">Não abriu? Procure por <b>Craque Retro</b> na Play Store ou<br>
+<a href="https://play.google.com/store/apps/details?id=com.craqueretro.jogo">abra pelo navegador</a>
+<button id="copiar" type="button">copie o link</button></div>
+</main>
+<script>
+var loja = "https://play.google.com/store/apps/details?id=com.craqueretro.jogo";
+// No Android, o botão chama direto o aplicativo da Play Store; sem ele, abre a página da loja.
+if (/Android/i.test(navigator.userAgent))
+  document.getElementById("baixar").href = "intent://details?id=com.craqueretro.jogo#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(loja) + ";end";
+if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) document.getElementById("iphone").hidden = false;
+document.getElementById("copiar").onclick = function () {
+  var b = this, ok = function () { b.textContent = "link copiado"; };
+  function antigo() {
+    var t = document.createElement("textarea");
+    t.value = loja; document.body.appendChild(t); t.select();
+    var deu = document.execCommand("copy"); t.remove();
+    if (deu) ok(); else prompt("Copie o link:", loja);
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(loja).then(ok, antigo); else antigo();
+};
+</script>
+</body>
+</html>
